@@ -117,16 +117,16 @@ Requer terminal com pelo menos 90 colunas x 36 linhas.
 
 Os mesmos do simulador do Mancha Mínimo:
 
-| comando   | efeito |
-|-----------|--------|
-| `E<texto>`| põe `<texto>` (seguido de um `\n`) na fila de entrada da console |
-| `Z`       | limpa a tela de saída da console |
-| `D<n>`    | muda a velocidade da simulação, `n` de 0 (mais rápida) a 9 (mais lenta) |
-| `1`       | executa uma instrução (ou atende uma interrupção pendente) e pára |
-| `C`       | continua a execução |
-| `P`       | pára a execução |
-| `R`       | reinicia a CPU (registradores em 0, refaz o boot do quadro 0) |
-| `F`       | termina o simulador |
+| comando    | efeito                                                                  |
+| ---------- | ----------------------------------------------------------------------- |
+| `E<texto>` | põe `<texto>` (seguido de um `\n`) na fila de entrada da console        |
+| `Z`        | limpa a tela de saída da console                                        |
+| `D<n>`     | muda a velocidade da simulação, `n` de 0 (mais rápida) a 9 (mais lenta) |
+| `1`        | executa uma instrução (ou atende uma interrupção pendente) e pára       |
+| `C`        | continua a execução                                                     |
+| `P`        | pára a execução                                                         |
+| `R`        | reinicia a CPU (registradores em 0, refaz o boot do quadro 0)           |
+| `F`        | termina o simulador                                                     |
 
 ## Exemplos (`exemplos/`)
 
