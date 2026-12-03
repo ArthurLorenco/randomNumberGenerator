@@ -104,7 +104,7 @@ int fila_retira(void)
     return proc_idx;
 }
 
-// -------------------------------------------------------- Gerência de Processos
+//  Gerência de Processos
 
 int so_cria_proc_interno(int entry_point)
 {
