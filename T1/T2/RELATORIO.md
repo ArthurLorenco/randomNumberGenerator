@@ -2,7 +2,7 @@
 
 Resultados gerados por execuções reais do simulador batch. Uma execução é considerada concluída somente quando o kernel emite as métricas esperadas e o simulador termina sem erro.
 
-- Data: 22/10/2026 23:39:51
+- Data: 11/12/2026 16:08:53
 - Limite por execução: 15.000.000 instruções
 - Entrada de console: `X`
 
@@ -11,10 +11,10 @@ Resultados gerados por execuções reais do simulador batch. Uma execução é c
 | Configuração | Escalonador | Quantum | Tiques | Preempções | Syscalls | Status |
 |---|---|---:|---:|---:|---:|---|
 | Escalonador simples (quantum 4) | `ESC_SIMPLES` | — | 377 | 0 | 865 | OK |
-| Round-Robin (quantum 2) | `ESC_CIRCULAR` | 2 | 1.115 | 555 | 865 | OK |
+| Round-Robin (quantum 2) | `ESC_CIRCULAR` | 2 | 1.113 | 554 | 865 | OK |
 | Round-Robin (quantum 4) | `ESC_CIRCULAR` | 4 | 562 | 138 | 865 | OK |
 | Round-Robin (quantum 8) | `ESC_CIRCULAR` | 8 | 456 | 54 | 865 | OK |
-| Prioridade dinâmica (quantum 2) | `ESC_PRIORIDADE` | 2 | 3.866 | 1.930 | 865 | OK |
+| Prioridade dinâmica (quantum 2) | `ESC_PRIORIDADE` | 2 | 3.917 | 1.956 | 865 | OK |
 | Prioridade dinâmica (quantum 4) | `ESC_PRIORIDADE` | 4 | 810 | 199 | 865 | OK |
 | Prioridade dinâmica (quantum 8) | `ESC_PRIORIDADE` | 8 | 510 | 61 | 865 | OK |
 
@@ -70,20 +70,20 @@ Quantum: 2 tiques (2000 inst)
 ----------------------------------------
 METRICAS GERAIS DO SISTEMA:
   Total proc criados: 4
-  Tempo total exec:   1115 tiques de relogio
+  Tempo total exec:   1113 tiques de relogio
   Tempo ocioso:       0 tiques de relogio
-  Total preempcoes:   555
+  Total preempcoes:   554
 ----------------------------------------
 INTERRUPCOES RECEBIDAS:
   [0]  Boot:         1
   [7]  Syscalls:     865
   [8]  Console:      1
-  [10] Relogio:      1115
+  [10] Relogio:      1113
 ----------------------------------------
 METRICAS POR PROCESSO:
 PID | Retorno | Preemp | Pronto(v/t) | Bloq(v/t) | Exec(v/t) | Resp.Med
 ----+---------+--------+-------------+-----------+-----------+---------
-  1 |    1115 |    191 |  193/    217 |   1/    514 | 193/    384 |       0
+  1 |    1113 |    190 |  192/    217 |   1/    514 | 192/    382 |       0
   2 |     841 |    238 |  239/    364 |   0/      0 | 239/    477 |       0
   3 |     550 |    110 |  111/    329 |   0/      0 | 111/    221 |       0
   4 |     134 |     16 |   17/    101 |   0/      0 |  17/     33 |       0
@@ -175,23 +175,23 @@ Quantum: 2 tiques (2000 inst)
 ----------------------------------------
 METRICAS GERAIS DO SISTEMA:
   Total proc criados: 4
-  Tempo total exec:   3866 tiques de relogio
+  Tempo total exec:   3917 tiques de relogio
   Tempo ocioso:       0 tiques de relogio
-  Total preempcoes:   1930
+  Total preempcoes:   1956
 ----------------------------------------
 INTERRUPCOES RECEBIDAS:
   [0]  Boot:         1
   [7]  Syscalls:     865
   [8]  Console:      1
-  [10] Relogio:      3866
+  [10] Relogio:      3917
 ----------------------------------------
 METRICAS POR PROCESSO:
 PID | Retorno | Preemp | Pronto(v/t) | Bloq(v/t) | Exec(v/t) | Resp.Med
 ----+---------+--------+-------------+-----------+-----------+---------
-  1 |    3866 |    876 |  879/   1007 |   2/   1104 | 879/   1755 |       0
-  2 |    2314 |    459 |  460/   1395 |   0/      0 | 460/    919 |       0
-  3 |    2360 |    501 |  502/   1357 |   0/      0 | 502/   1003 |       0
-  4 |     706 |     94 |   95/    517 |   0/      0 |  95/    189 |       0
+  1 |    3917 |    914 |  916/    872 |   1/   1215 | 916/   1830 |       0
+  2 |    2477 |    525 |  526/   1426 |   0/      0 | 526/   1051 |       0
+  3 |    2116 |    417 |  418/   1281 |   0/      0 | 418/    835 |       0
+  4 |     747 |    100 |  101/    546 |   0/      0 | 101/    201 |       0
 ========================================
 ```
 
@@ -259,8 +259,8 @@ METRICAS POR PROCESSO:
 PID | Retorno | Preemp | Pronto(v/t) | Bloq(v/t) | Exec(v/t) | Resp.Med
 ----+---------+--------+-------------+-----------+-----------+---------
   1 |     510 |     22 |   24/    191 |   1/    134 |  24/    185 |       0
-  2 |     378 |     26 |   27/    167 |   0/      0 |  27/    211 |       0
-  3 |     199 |     12 |   13/    100 |   0/      0 |  13/     99 |       0
+  2 |     378 |     26 |   27/    166 |   0/      0 |  27/    212 |       0
+  3 |     198 |     12 |   13/    100 |   0/      0 |  13/     98 |       0
   4 |      21 |      1 |    2/      6 |   0/      0 |   2/     15 |       0
 ========================================
 ```

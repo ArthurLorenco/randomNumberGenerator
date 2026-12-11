@@ -32,6 +32,10 @@ int  bios_console_le(void);
 
 // ------------------------------------------------------------- Fila circular
 
+/* 
+ Fila circular de processos prontos para o escalonador circular.
+ Implementa as operações de inicialização, inserção, remoção e retirada.
+*/
 void fila_inicializa(void)
 {
     fila_inicio = 0;
@@ -39,6 +43,10 @@ void fila_inicializa(void)
     fila_n = 0;
 }
 
+/*
+    Insere um processo na fila circular de prontos.
+    Se a fila estiver cheia, a inserção é ignorada.
+*/
 void fila_insere(int proc_idx)
 {
     if (fila_n >= MAX_PROCESSOS) {
@@ -52,6 +60,10 @@ void fila_insere(int proc_idx)
     fila_n = fila_n + 1;
 }
 
+/* 
+    Remove um processo específico da fila circular de prontos.
+    Se o processo não estiver na fila, a função não faz nada.
+*/
 void fila_remove(int proc_idx)
 {
     int fila_filtrada[MAX_PROCESSOS];
@@ -89,6 +101,10 @@ void fila_remove(int proc_idx)
     }
 }
 
+/*
+    Retira e retorna o índice do próximo processo pronto da fila circular.
+    Se a fila estiver vazia, retorna -1.
+*/
 int fila_retira(void)
 {
     int proc_idx;
@@ -106,6 +122,11 @@ int fila_retira(void)
 
 //  Gerência de Processos
 
+/*
+    Cria um novo processo interno no sistema operacional.
+    O processo é inicializado com o ponto de entrada fornecido e colocado em estado PRONTO.
+    Retorna o PID do novo processo ou -1 se a tabela de processos estiver cheia.
+*/
 int so_cria_proc_interno(int entry_point)
 {
     int slot;
@@ -114,6 +135,8 @@ int so_cria_proc_interno(int entry_point)
 
     slot = -1;
     i = 0;
+
+    // Se encontra uma posição livre na tabela de processos, usa o slot encontrado para criar o novo processo
     while (i < MAX_PROCESSOS) {
         if (tab_processos[i].estado == PROC_LIVRE || tab_processos[i].estado == PROC_MORTO) {
             slot = i;
@@ -122,6 +145,7 @@ int so_cria_proc_interno(int entry_point)
         i = i + 1;
     }
 
+    // Se não encontrou nenhum slot livre, retorna erro
     if (slot == -1) {
         return -1; // Tabela cheia
     }
@@ -130,7 +154,7 @@ int so_cria_proc_interno(int entry_point)
 
     p = &tab_processos[slot];
     p->pid = proximo_pid;
-    proximo_pid = proximo_pid + 1;
+    proximo_pid++;
     p->bloqueado_por = BLOQ_NENHUM;
     p->esperando_pid = 0;
     p->prioridade = 500; // 0.5 em ponto fixo (* 1000)
@@ -172,6 +196,9 @@ int so_cria_proc_interno(int entry_point)
     return p->pid;
 }
 
+/*
+    Muda o estado de um processo e atualiza as métricas correspondentes.
+*/
 void so_muda_estado(int proc_idx, int novo_estado)
 {
     struct Processo *p;
@@ -221,6 +248,10 @@ void so_muda_estado(int proc_idx, int novo_estado)
 
 // ------------------------------------------------------------- Escalonador
 
+/* 
+    Escolhe o próximo processo a ser executado com base no tipo de escalonador configurado.
+    Retorna o índice do processo escolhido ou -1 se não houver processos prontos.
+*/
 int so_escolhe_proximo(void)
 {
     int i;
@@ -281,6 +312,9 @@ int so_escolhe_proximo(void)
 
 // ----------------------------------------------------- Cópia de Contexto
 
+/* 
+    Salva o quadro de registradores do processo especificado a partir da origem fornecida.
+*/
 void so_salva_quadro(int proc_idx, int *origem)
 {
     int i;
@@ -336,6 +370,10 @@ void so_atualiza_prioridade(int proc_idx)
 
 // ------------------------------------------------ Tratamento de Pendências (Parte II)
 
+
+/*
+    Trata pendências de entrada do console e desbloqueia processos que estavam esperando.
+*/
 void so_trata_pendencias(void)
 {
     int i;
@@ -348,7 +386,7 @@ void so_trata_pendencias(void)
         i = 0;
         while (i < MAX_PROCESSOS) {
             if (tab_processos[i].estado == PROC_BLOQUEADO) {
-                if (tab_processos[i].bloqueado_por == BLOQ_CONSOLE_LE) {
+                if (tab_processos[i].bloqueado_por == BLOQ_CONSOLE_LE) { // Processo esperando console
                     achou = i;
                     break;
                 }
@@ -376,6 +414,9 @@ void so_trata_pendencias(void)
 
 // ------------------------------------------------ Tique do Relógio (Parte III)
 
+/* 
+    Trata o tique do relógio, atualiza métricas e realiza preempção se necessário.
+*/
 void so_tique_relogio(int *quadro)
 {
     int atual;
@@ -435,7 +476,12 @@ void so_tique_relogio(int *quadro)
 
 // ------------------------------------------------ Despacho de Chamadas de Sistema
 
-int so_trata_syscall(int *quadro, int num, int arg1, int arg2)
+/*
+    Trata chamadas de sistema (syscalls) feitas pelos processos.
+    Dependendo do número da syscall, realiza a ação correspondente.
+    Retorna o valor apropriado para a syscall ou TROCOU_PROCESSO se houve troca de contexto.
+*/
+int so_trata_syscall(int *quadro, int num, int arg1, int arg2) // recebe: quadro, numero da syscall, arg1, arg2
 {
     int atual;
     int prox;
@@ -487,7 +533,8 @@ int so_trata_syscall(int *quadro, int num, int arg1, int arg2)
 
     if (num == SO_MATA_PROC) {
         alvo = arg1;
-        // Mata a si próprio
+
+    // Mata a si próprio
         if (alvo == 0 || alvo == tab_processos[atual].pid) {
             alvo = tab_processos[atual].pid;
             so_muda_estado(atual, PROC_MORTO);
@@ -526,7 +573,7 @@ int so_trata_syscall(int *quadro, int num, int arg1, int arg2)
             return TROCOU_PROCESSO;
         }
 
-        // Mata outro processo
+    // Mata outro processo 
         slot = -1;
         i = 0;
         while (i < MAX_PROCESSOS) {
@@ -561,6 +608,7 @@ int so_trata_syscall(int *quadro, int num, int arg1, int arg2)
         return 0;
     }
 
+    // Bloqueia esperando outro processo terminar
     if (num == SO_ESPERA_PROC) {
         alvo = arg1;
         if (alvo <= 0 || alvo == tab_processos[atual].pid) {
